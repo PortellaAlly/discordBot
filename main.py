@@ -18,12 +18,8 @@ bot = commands.Bot(command_prefix='sc!', intents=intents)
 async def on_ready():
     print(f'Funcionando dahora, {bot.user.name}')
 
-@bot.event
-async def on_message(message):
-    if message.author == bot.user:
-        return
-
-    if "sc!ping" in message.content.lower():
-        await message.channel.send("pong")
+@bot.command
+async def ping(ctx):
+    await ctx.send("pong")
 
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
