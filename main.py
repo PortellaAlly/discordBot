@@ -1,5 +1,5 @@
 import discord
-from discord.ext import commands
+from discord.ext import commands, tasks
 import logging
 from dotenv import load_dotenv
 import os
@@ -14,9 +14,17 @@ intents.members = True
 
 bot = commands.Bot(command_prefix='$$', intents=intents)
 
+# Heartbeat task to indicate the bot is running
+@tasks.loop(minutes=2)
+async def heartbeat():
+    print("Bot funcionando normalmente.")
+
 @bot.event
 async def on_ready():
     print(f'Funcionando dahora, {bot.user.name}')
+    
+    if not heartbeat.is_running():
+        heartbeat.start()
 
 @bot.command()
 async def ping(ctx):
